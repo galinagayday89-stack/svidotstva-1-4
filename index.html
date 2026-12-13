@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свідоцтва досягнень 1–4</title>
+<meta name="description" content="Конструктор свідоцтв досягнень для учнів 1–4 класів НУШ за примірними зразками МОН. Учитель додає список класу, позначає V або рівні П, С, Д, В за семестрами, пише рекомендації з готових фраз і завантажує файл для друку у форматі А5. Схоже на електронний табель або бланк свідоцтва.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1226);--ink:light-dark(#16182b,#eceefb);--mut:light-dark(#5b5f78,#a4a9c8);--pri:light-dark(#2337c6,#8b9bff);--pri2:light-dark(#eef1fd,#1b2046);--acc:light-dark(#e4572e,#ff8a65);--line:light-dark(#d9dcec,#2c3160);--card:light-dark(#ffffff,#151a38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--pri);background:transparent;color:var(--pri);font-weight:600;cursor:pointer}
+button.main{background:var(--pri);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card);min-height:44px}
+textarea{width:100%;min-height:90px;resize:vertical}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pri);color:#fff;padding:22px 0 18px}
+.top h1{font-size:clamp(24px,4vw,40px);color:#fff}
+.top p{margin:6px 0 0;opacity:.85;max-width:70ch}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.set label{color:#dfe4ff}
+.set input,.set select{border-color:transparent}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.top button{border-color:#fff;color:#fff}
+.top button.main{background:#fff;color:var(--pri)}
+#status{font-size:13px;opacity:.9}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Свідоцтва досягнень 1–4</h1>
+  <p>Заповнюйте свідоцтва за зразками МОН (наказ № 1985 від 30.11.2026), а потім завантажуйте файл для друку у форматі А5.</p>
+  <div class="set">
+    <label>Заклад освіти<input id="school" placeholder="Назва закладу освіти"></label>
+    <label>Клас<input id="cls" placeholder="напр. 2-Б"></label>
+    <label>Навчальний рік<input id="year"></label>
+    <label>Форма свідоцтва<select id="form"><option value="12">1–2 клас (V)</option><option value="34">3–4 клас (П/С/Д/В)</option></select></label>
+    <label>Учитель (Власне ім'я ПРІЗВИЩЕ)<input id="teacher"></label>
+    <label>Зараз заповнюю<select id="col"><option value="s1">І семестр</option><option value="s2">ІІ семестр</option><option value="y">Річна</option></select></label>
+  </div>
+  <div class="bar">
+    <button class="main" id="prAll">Друкувати всі (А5)</button>
+    <button id="prOne">Друкувати поточного</button>
+    <button id="dlAll">Завантажити файл для друку</button>
+        <button id="backup">Резервна копія</button>
+    <label style="display:inline-flex;align-items:center;gap:8px;color:#fff;cursor:pointer" class="imp"><span style="border:1.5px solid #fff;border-radius:10px;padding:10px 16px;font-weight:600">Відновити з копії</span><input type="file" id="restore" accept=".json" hidden></label>
+    <span id="status">Завантаження…</span>
+  </div>
+</div></header>
+
+<style>
+.add{background:var(--pri2);padding:16px 0}
+.add .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.add textarea{min-height:46px;height:46px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.chip b{font-size:12px;color:var(--mut);font-weight:600}
+.chip.on{border-color:var(--pri);background:var(--pri);color:#fff}.chip.on b{color:#dfe4ff}
+.chip.full b{color:var(--acc)}
+@media(max-width:600px){.add .row{grid-template-columns:1fr}}
+</style>
+<section class="add"><div class="wrap">
+  <div class="row">
+    <label>Додати учнів: прізвище та ім'я, кожне з нового рядка (можна вставити весь список одразу)<textarea id="newNames" placeholder="Іваненко Марія&#10;Петренко Остап"></textarea></label>
+    <button class="main" id="addBtn">Додати</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<style>
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:24px 16px 48px}
+@media(min-width:1180px){.main-grid{grid-template-columns:minmax(0,1fr) 600px}}
+.ed h2{font-size:24px}
+.ed h3{font-size:17px;margin:26px 0 10px;color:var(--pri)}
+.ehead{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ehead input{flex:1 1 240px;font-weight:600}
+.acts{display:grid;gap:6px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:15px;color:var(--ink);font-weight:400;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--pri)}
+.res{width:100%;border-collapse:collapse;font-size:15px}
+.res th{position:sticky;top:0;background:var(--bg);font-size:13px;color:var(--mut);text-align:center;padding:8px 4px;border-bottom:2px solid var(--line)}
+.res th:first-child{text-align:left}
+.res td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:middle}
+.res td.c{text-align:center;width:76px}
+.res td.c.now{background:var(--pri2)}
+.res input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--pri)}
+.res select{min-height:40px;padding:4px 6px;width:64px}
+.res tr.g td{background:var(--pri2);font-weight:700;font-size:13px;color:var(--pri);padding:10px 8px}
+.res tr.g select{width:auto;font-weight:500;font-size:14px}
+.res tr.s td{font-style:italic;font-weight:600;padding-top:12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.phr{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.phr select{flex:1 1 260px}
+.empty{padding:40px 20px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.res td.c{width:54px}.res select{width:52px}}
+</style>
+<main class="wrap main-grid">
+  <div class="ed" id="ed"><div class="empty">Додайте учнів угорі, щоб почати заповнювати свідоцтва.</div></div>
+
+<style>
+.pv h2{font-size:17px;color:var(--mut);margin-bottom:10px}
+.paper{background:#fff;color:#000;width:148mm;max-width:100%;padding:9mm;box-shadow:0 6px 30px rgba(20,30,90,.18);border-radius:4px;font:9.5pt/1.25 "PT Serif","Times New Roman",serif;overflow:hidden}
+@media(min-width:1180px){.pv{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
+</style>
+  <aside class="pv"><h2>Перегляд свідоцтва (А5)</h2><div class="paper" id="paper"></div><p class="note">Під час друку кожне свідоцтво починається з нової сторінки. У вікні друку оберіть розмір паперу А5.</p></aside>
+</main>
+
+<style id="certcss">
+.cert{font:9.5pt/1.25 "PT Serif","Times New Roman",serif;color:#000}
+.cert .ct{text-align:center}
+.cert .cap{font-size:7.5pt;font-style:italic;text-align:center;margin:0}
+.cert .ttl{font-size:15pt;font-weight:700;text-align:center;margin:8pt 0 4pt;letter-spacing:.5pt}
+.cert .fill{border-bottom:1px solid #000;display:inline-block;min-width:30mm;text-align:center;font-weight:700}
+.cert .nm{border-bottom:1px solid #000;text-align:center;font-weight:700;font-size:11pt;margin:8pt 6mm 0;min-height:14pt}
+.cert table{width:100%;border-collapse:collapse;margin-top:6pt}
+.cert th,.cert td{border:1px solid #000;padding:2pt 3pt;vertical-align:top}
+.cert th{font-size:8pt;background:#e9e9e9}
+.cert td.m{text-align:center;vertical-align:middle;width:11mm;font-weight:700}
+.cert tr.g td{background:#f2f2f2;text-align:center;font-weight:700;font-size:8pt;text-transform:uppercase}
+.cert tr.s td{font-weight:700;font-style:italic}
+.cert tr{page-break-inside:avoid;break-inside:avoid}
+.cert .fn{font-size:7.5pt;font-style:italic;margin:2pt 0 8pt}
+.cert h4{font-size:9.5pt;margin:10pt 0 2pt}
+.cert .txt{white-space:pre-wrap;border-bottom:1px solid #000;min-height:14pt;padding-bottom:2pt}
+.cert .ln{border-bottom:1px solid #000;height:15pt}
+.cert .sig{display:flex;gap:8pt;align-items:flex-end;margin-top:10pt;font-size:9pt}
+.cert .sig span{flex:1;border-bottom:1px solid #000;min-height:12pt;text-align:center}
+.cert .sigc{display:flex;gap:8pt;font-size:7pt;font-style:italic;padding-left:30mm}.cert .sigc span{flex:1;text-align:center}
+</style>
+
+<script type="application/json" id="data">{"f12":{"activity":["виявляє інтерес до навчання, старанно і зосереджено виконує навчальні завдання","активно працює на уроках, виявляє ініціативу","співпрацює з іншими дітьми, керує емоціями, пояснює, у чому цінність спільної роботи","проявляє самостійність у роботі, пояснює свої дії","контролює хід виконання навчальних завдань, оцінює результат своєї роботи","бере відповідальність за свої дії, обирає шляхи розв'язання проблем","визначає істотні ознаки об'єктів, порівнює, об'єднує, розподіляє об'єкти за поданою ознакою","спостерігає за об'єктом, досліджує об'єкт за поданою інструкцією, доходить висновків відповідно до мети спостереження","працює з поданим джерелом інформації, добирає за умовою тексти й ілюстрації до них","працює з інформацією з допомогою цифрових пристроїв за інструкцією"],"results":[{"g":"з мовно-літературної освітньої галузі"},{"s":"Українська мова, мова відповідного корінного народу / національної меншини (мова навчання)"},"виявляє розуміння фактичного змісту сприйнятого на слух висловлення, запитує про незрозуміле","читає вголос цілими словами, усвідомлено, правильно, виразно","виявляє розуміння змісту прочитаного тексту, пояснює вчинки персонажів у творі, висловлює власне ставлення щодо прочитаного","переказує усно прочитаний / прослуханий твір з дотриманням послідовності змісту","зрозуміло висловлює свої думки, розповідає про події за спостереженнями; будує діалоги на доступні теми, дотримується правил мовленнєвого етикету","пише розбірливо, перевіряє написане, виправляє помилки","визначає й аналізує мовні одиниці і мовні явища, використовує їх для вдосконалення мовлення",{"s":"Українська мова як державна, мова відповідного корінного народу / національної меншини (мова вивчення)"},"виявляє розуміння фактичного змісту сприйнятого на слух висловлення, запитує про незрозуміле","читає вголос цілими словами, усвідомлено","відповідає на запитання за змістом прочитаного, усно передає свої враження, вподобання","будує речення, переказує, бере участь у короткому діалозі","пише розбірливо, перевіряє написане, виправляє помилки",{"s":"Іноземна мова"},"сприймає з розумінням іноземну мову на слух","читає з розумінням іноземною мовою","висловлюється іноземною мовою","записує слова, речення, короткі повідомлення про себе, на повсякденні теми іноземною мовою",{"g":"з математичної освітньої галузі"},"читає, записує, утворює, порівнює числа в межах 100, визначає склад числа","володіє навичками додавання і віднімання чисел","читає і записує математичні вирази, у тому числі зі змінною, знаходить їх значення","аналізує текст задачі, створює за потреби модель, обґрунтовує спосіб розв'язування, розв'язує задачу, перевіряє розв'язок","розпізнає, конструює з підручного матеріалу і зображує геометричні фігури","використовує для вимірювання величин доцільні одиниці вимірювання, оперує величинами",{"g":"з природничої освітньої галузі"},"розпізнає природні й рукотворні об'єкти, об'єкти неживої і живої природи, встановлює взаємозв'язки між ними","називає і описує явища, які відбуваються в природі","досліджує за інструкцією пропоновані об'єкти природи з використанням запропонованих приладів, описує з допомогою вчителя отриманий результат","орієнтується на місцевості за об'єктами природи","знаходить об'єкти на карті України (столицю України, Карпати, Крим, річку Дніпро, Чорне й Азовське моря)","називає умови, необхідні для життя організмів; наводить приклади природоохоронних заходів",{"g":"із соціальної і здоров'язбережувальної, громадянської та історичної освітніх галузей"},"називає свою адресу, країну, її столицю; розповідає / розпізнає символи держави (прапор, герб, гімн, державна мова); називає відомих українців, культурні і природні пам'ятки свого краю","розповідає свої права і обов'язки в сім'ї, в школі, громадських місцях, наводить приклади; діє з повагою до прав інших","розпізнає першочергові і другорядні потреби людини; визначає способи їх задоволення з урахуванням культури споживання","визначає, як діяти у повсякденних ситуаціях без загрози для життя і здоров'я","наводить приклади діяльності служб допомоги в небезпечних ситуаціях, називає номери телефонів цих служб",{"g":"із технологічної освітньої галузі"},"організовує робоче місце за визначеною умовою, дотримується безпечних прийомів праці","виготовляє поетапно виріб за визначеною послідовністю операцій / дій","виконує трудові дії щодо самообслуговування, у тому числі ремонтує іграшки, книжки, доглядає за рослинами",{"g":"з інформатичної освітньої галузі"},"називає та добирає цифровий пристрій відповідно до мети завдання","створює зображення за допомогою інструментів графічного редактора","реалізує дії виконавця відповідно до лінійного алгоритму","знаходить інформацію у вебджерелах за поданою умовою, дотримується безпечної поведінки під час онлайн-взаємодії",{"g":"з мистецької освітньої галузі"},"описує враження від сприймання творів мистецтва, словесно характеризує їх","відтворює художні образи засобами образотворчого мистецтва за зразком, користується різними художніми матеріалами","виявляє старанність у співі, відтворює за зразком запропоновані ритми","презентує створені художні образи, описує, чи вдалося втілити творчий задум",{"g":"із фізкультурної освітньої галузі"},"виконує фізичні вправи за зразком","пояснює значення фізичних вправ для здоров'я людини","дотримується правил безпеки особисто та під час спільної рухової діяльності","виконує різні ролі під час рухливих та командних ігор; вболіває за результат команди"],"note":"* У 1–2 класах підсумкове оцінювання здійснюють вербально: очікуваний результат сформовано (позначаємо у графі V) або очікуваний результат ще формується (нічого не позначаємо)."},"f34":{"activity":["виявляє цілеспрямованість та інтерес до навчання, відповідально ставиться до виконання завдань","активно працює на уроках, виявляє ініціативу і творчий підхід","співпрацює з іншими дітьми, домовляється, керує емоціями","проявляє самостійність у роботі, логічно обґрунтовує свою думку","планує і контролює хід виконання навчальних завдань, оцінює результат своєї роботи","бере відповідальність за свої дії, пропонує шляхи розв'язання проблем, критично оцінює свої дії та дії інших","визначає істотні ознаки об'єктів, порівнює, об'єднує, розподіляє об'єкти за обраною ознакою / ознаками","спостерігає за об'єктом / об'єктами, формулює припущення, досліджує, доходить висновків про взаємозв'язки між об'єктами, пояснює їх","добирає для виконання завдань джерела інформації, презентує отриману інформацію у вигляді таблиць, схем, переказів","безпечно використовує цифрові пристрої для доступу до інформації, спілкування, співпраці"],"results":[{"g":"з мовно-літературної освітньої галузі"},{"s":"Українська мова, мова відповідного корінного народу / національної меншини (мова навчання)"},"визначає фактичний зміст, тему, основну думку, пояснює причиново-наслідкові зв'язки сприйнятого на слух висловлення, уточнює інформацію, ставить доцільні запитання","володіє повноцінною навичкою читання вголос і мовчки","аналізує прочитаний текст, висловлює й обґрунтовує власне ставлення щодо прочитаного, формулює висновки","переказує усно і письмово прочитаний / прослуханий твір з дотриманням логіки викладу та з творчим доповненням","будує зв'язні висловлювання (розповідь, опис, міркування, есе, діалог) в усній і письмовій формах, володіє монологічною та діалогічною формами мовлення, дотримується правил культури спілкування","пише розбірливо, дотримується граматичних і орфографічних норм, перевіряє і редагує написане","досліджує мовні одиниці та явища, використовує їх для вдосконалення мовлення",{"s":"Українська мова як державна, мова відповідного корінного народу / національної меншини (мова вивчення)"},"аналізує сприйняте на слух висловлення, ставить доцільні запитання","читає усвідомлено, правильно, виразно, в належному темпі вголос і мовчки","зв'язно висловлює власні думки щодо прочитаного, усно передає свої враження, вподобання","переказує та створює тексти, бере участь у діалозі","пише розбірливо, дотримується граматичних і орфографічних норм, перевіряє і редагує написане",{"s":"Іноземна мова"},"сприймає з розумінням іноземну мову на слух","читає з розумінням іноземною мовою","висловлюється іноземною мовою","записує слова, речення, короткі повідомлення про себе, на повсякденні теми іноземною мовою",{"g":"з математичної освітньої галузі"},"читає, записує, утворює, порівнює числа, визначає розрядний склад числа","володіє навичками додавання і віднімання, множення і ділення чисел","читає і записує математичні вирази, у тому числі зі змінною, знаходить їх значення; розв'язує рівняння, добирає розв'язок нерівності зі змінною","аналізує текст задачі, створює за потреби модель, обґрунтовує спосіб розв'язування, розв'язує задачу, прогнозує і перевіряє розв'язок","розпізнає, будує геометричні фігури, конструює об'єкти з геометричних фігур","використовує для вимірювання величин доцільні одиниці вимірювання, оперує величинами, користується приладами для вимірювання",{"g":"з природничої освітньої галузі"},"установлює взаємозв'язки між об'єктами неживої і живої природи, розрізняє рукотворні об'єкти, виготовлені з природних і штучних матеріалів","описує зміни, які відбуваються в природі, установлює причиново-наслідкові зв'язки між ними","обирає обладнання та досліджує об'єкт природи за власно складеним планом, робить висновки і презентує їх","орієнтується на місцевості за об'єктами природи і з допомогою компаса","знаходить і показує на карті Україну, материки, океани та інші об'єкти відповідно до навчального завдання","пояснює залежність життя організмів від умов існування, правила природоохоронної поведінки, дотримується цих правил",{"g":"із соціальної і здоров'язбережувальної, громадянської та історичної освітніх галузей"},"пояснює на прикладах, що означає бути громадянином України; досліджує історію свого роду, села / міста, рідного краю і презентує результати","розповідає про відомі історичні події, пам'ятки природи і культури, видатних людей, у тому числі винахідників, пояснює вплив їх діяльності на життя людей / збереження довкілля","пояснює свої права і обов'язки в сім'ї, в школі, громадських місцях; аргументовано визначає перевагу добрих взаємин над конфліктами","розрізняє першочергові і другорядні потреби, пояснює важливість помірності у споживанні товарів і послуг, планує конкретні дії для задоволення власних потреб","пояснює, від чого залежить безпека в довкіллі; описує можливі ризики поведінки на прикладах","моделює звернення по допомогу в різні служби у разі небезпечних ситуацій, пояснює можливі наслідки та свої дії",{"g":"із технологічної освітньої галузі"},"організовує робоче місце відповідно до власних потреб і визначених завдань, дотримується безпечних прийомів праці","планує послідовність виготовлення виробу за власно обраними технологіями обробки матеріалів та виготовляє його","планує та виконує трудові дії щодо самообслуговування, у тому числі ремонтує книжки, пришиває ґудзики, сервірує стіл",{"g":"з інформатичної освітньої галузі"},"використовує цифрові пристрої для виконання навчальних завдань","створює інформаційні продукти (текст, графічне зображення, презентацію) в програмних середовищах","складає лінійні, розгалужені та циклічні алгоритми на основі їх опису, отримує очікуваний результат дій виконавця за складеним алгоритмом","збирає інформацію за допомогою цифрових пристроїв відповідно до навчальної мети, використовує онлайн-середовища для спільної діяльності й обміну думками, дотримується безпечної поведінки під час онлайн-взаємодії",{"g":"з мистецької освітньої галузі"},"описує враження від сприймання творів мистецтва, словесно характеризує твір з використанням мистецької термінології","створює варіанти запропонованих художніх образів засобами образотворчого мистецтва, користується різними художніми матеріалами","співає виразно, відтворює запропоновані ритми (соло та в групі), імпровізує з ритмами","презентує власні художні образи, оцінює власну творчість, пояснює, що вдалося",{"g":"із фізкультурної освітньої галузі"},"добирає і виконує фізичні вправи з різних видів спорту, дотримуючись правил безпеки, здійснює самоконтроль самопочуття у процесі виконання фізичних вправ","пояснює значення фізичного навантаження і загартовування для організму людини та виховання сили волі","дотримується правил проведення рухливих ігор та естафет; співпереживає за результат команди"],"note":"* У 3–4 класах підсумкове оцінювання здійснюють рівнево: рівень результату навчання позначають буквою В (високий) / Д (достатній) / С (середній) / П (початковий)."}}</script>
+<script>
+{
+const F = JSON.parse(document.getElementById('data').textContent);
+const LS = 'svidotstva-1-4-v1';
+const PHR = [
+ ['Вступ', ["[Ім'я] із зацікавленням працює на уроках і охоче береться за нові завдання.","[Ім'я] старанно виконує завдання та прагне робити їх якісно.","[Ім'я] активно долучається до обговорень, ділиться своїми думками.","[Ім'я] доброзичливо ставиться до однокласників, охоче допомагає іншим.","[Ім'я] поступово стає впевненішим у навчанні та частіше пробує самостійно."]],
+ ['Динаміка', ["Протягом семестру [Ім'я] помітно покращує навичку читання: читає швидше й виразніше.","Зросла самостійність: тепер [Ім'я] рідше потребує підказки.","Помітний поступ у письмі: записи стали охайнішими, помилок менше.","Результати стабільні; наступний крок — завдання підвищеної складності."]],
+ ['Рекомендації', ["Радимо щодня читати вголос 10 хвилин і переказувати прочитане своїми словами.","Корисні щоденні усні обчислення в грі: рахуємо сходинки, ціни, гроші.","Радимо разом складати задачі з життя та обговорювати різні способи розв'язання.","Варто давати час на самостійну спробу і допомагати лише після неї.","Радимо підтримувати зацікавленість: додаткове читання, досліди, творчі проєкти.","Корисні ігри для розвитку дрібної моторики: ліплення, розфарбовування, мозаїка.","Радимо вести спостереження вдома: погода, рослини, тварини — і розповідати про них."]],
+ ['Завершення', ["Вірю, що в другому семестрі [Ім'я] зможе ще більше!","Дякую за підтримку і співпрацю — разом ми допомагаємо дитині рости.","Пишайтеся успіхами дитини та похваліть за старання — це найкраща мотивація.","Рада буду зустрічі, щоб разом обговорити наступні кроки."]]
+];
+const COLS = [['s1','І семестр'],['s2','ІІ семестр'],['y','Річна']];
+const LV = ['П','С','Д','В'];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S = {settings:{school:'',cls:'',year:'2026/2027',form:'12',teacher:'',col:'s1'},students:[]};
+let cur = null, db = null, base = null;
+
+function lsLoad(){ try{ const v = JSON.parse(localStorage.getItem(LS)); if(v && v.settings) S = v; }catch(e){} }
+function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+function status(t){ $('#status').textContent = t; }
+const timers = {};
+function persist(id, kind, v){
+  lsSave();
+  if(!db || !base) return;
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(() => {
+    db.doc(base + '/' + id).set({kind, v: JSON.parse(JSON.stringify(v))})
+      .then(() => status('Збережено'), () => status('Не вдалося зберегти в обліковому записі — дані є в цьому браузері'));
+  }, 700);
+}
+const saveSettings = () => persist('settings', 'settings', S.settings);
+const saveStudent = st => persist(st.id, 'student', st);
+
+const fk = () => S.settings.form === '34' ? 'f34' : 'f12';
+function marks(st){ const k = fk(); st.m = st.m || {}; st.m[k] = st.m[k] || {act:{}, res:{}}; return st.m[k]; }
+function firstName(st){ const w = (st.name||'').trim().split(/\s+/); return w[1] || w[0] || ''; }
+function progress(st){
+  const m = marks(st), c = S.settings.col; let n = 0, t = 0;
+  F[fk()].results.forEach((r,i) => { if(typeof r === 'string'){ t++; if(m.res[i] && m.res[i][c]) n++; } });
+  return [n, t];
+}
+
+/* ---------- certificate markup (preview + print) ---------- */
+function cert(st){
+  const f = F[fk()], m = marks(st), s = S.settings, is34 = fk() === 'f34';
+  const act = f.activity.map((a,i) => `<tr><td>${esc(a)}</td><td class="m">${m.act[i] ? 'V' : ''}</td></tr>`).join('');
+  const res = f.results.map((r,i) => {
+    if(typeof r !== 'string') return r.g ? `<tr class="g"><td colspan="4">${esc(r.g)}</td></tr>` : `<tr class="s"><td colspan="4">${esc(r.s)}</td></tr>`;
+    const v = m.res[i] || {};
+    return `<tr><td>${esc(r)}</td>${COLS.map(([c]) => `<td class="m">${esc(is34 ? (v[c]||'') : (v[c] ? 'V' : ''))}</td>`).join('')}</tr>`;
+  }).join('');
+  const lines = n => '<div class="ln"></div>'.repeat(n);
+  const txt = (t, n) => t && t.trim() ? `<div class="txt">${esc(t)}</div>` : lines(n);
+  return `<div class="cert">
+  <div class="ct" style="font-size:10.5pt">${esc(s.school) || '&nbsp;'}</div><p class="cap">(назва закладу загальної середньої освіти)</p>
+  <div class="ttl">СВІДОЦТВО ДОСЯГНЕНЬ</div>
+  <div class="ct">учня / учениці <span class="fill" style="min-width:16mm">${esc(s.cls)}</span> класу ${is34 ? '(3–4)' : '(1–2)'}</div>
+  <div class="nm">${esc(st.name)}</div><p class="cap">(прізвище та ім'я учня / учениці)</p>
+  <div class="ct" style="margin-top:5pt"><span class="fill">${esc(s.year)}</span> навчальний рік</div>
+  <table><thead><tr><th>Характеристика навчальної діяльності</th><th style="width:20mm">Сформовано (V) / формується*</th></tr></thead><tbody>${act}</tbody></table>
+  <p class="fn">V — показник виявляється; без позначки — потребує розвитку.</p>
+  <table><thead><tr><th>Характеристика результатів навчання</th><th>І семестр</th><th>ІІ семестр</th><th>Річна</th></tr>
+  <tr><th></th><th colspan="3">${is34 ? 'Рівень результату навчання* (П / С / Д / В)' : 'Сформовано (V) / формується*'}</th></tr></thead><tbody>${res}</tbody></table>
+  <p class="fn">${esc(f.note)}</p>
+  <h4>Рішення педагогічної ради про переведення до наступного класу</h4>${txt(st.decision, 2)}
+  <h4>Рекомендації вчителя</h4>${txt(st.rec, 5)}
+  <div class="sig">Учитель <span></span><span>${esc(s.teacher)}</span></div><div class="sigc"><span>(підпис)</span><span>(Власне ім'я ПРІЗВИЩЕ)</span></div>
+  <h4>Побажання батьків / осіб, що їх замінюють</h4>${txt(st.wish, 4)}
+  <div class="sig">Батьки / особи, що їх замінюють <span></span><span></span></div><div class="sigc" style="padding-left:52mm"><span>(підпис)</span><span>(Власне ім'я ПРІЗВИЩЕ)</span></div>
+</div>`;
+}
+function printDoc(list){
+  const css = $('#certcss').textContent;
+  const body = list.map((st,i) => `<section style="${i ? 'page-break-before:always;break-before:page' : ''}">${cert(st)}</section>`).join('');
+  return `<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Свідоцтва досягнень ${esc(S.settings.cls)}</title>
+<style>@page{size:A5 portrait;margin:9mm}body{margin:0}thead{display:table-header-group}${css}
+@media screen{body{background:#ddd;padding:20px}section{background:#fff;width:148mm;margin:0 auto 20px;padding:9mm;box-sizing:border-box}}</style></head>
+<body>${body}</body></html>`;
+}
+
+/* ---------- rendering ---------- */
+function fixSchool(){ if(!S.settings.schoolSet && S.settings.school === 'Жашківський ліцей № 1') S.settings.school = ''; }
+function renderSettings(){ fixSchool();
+  for(const k of ['school','cls','year','form','teacher','col']) $('#'+k).value = S.settings[k] || '';
+}
+function renderChips(){
+  $('#chips').innerHTML = S.students.map(st => {
+    const [n,t] = progress(st);
+    return `<button class="chip${st.id === cur ? ' on' : ''}${n === t ? ' full' : ''}" data-id="${esc(st.id)}">${esc(st.name || 'Без імені')} <b>${n}/${t}</b></button>`;
+  }).join('');
+}
+function cellHTML(i, c, v){
+  const now = c === S.settings.col ? ' now' : '';
+  if(fk() === 'f34') return `<td class="c${now}"><select data-r="${i}" data-c="${c}" aria-label="рівень"><option value=""></option>${LV.map(l => `<option${v === l ? ' selected' : ''}>${l}</option>`).join('')}</select></td>`;
+  return `<td class="c${now}"><input type="checkbox" data-r="${i}" data-c="${c}" aria-label="сформовано"${v ? ' checked' : ''}></td>`;
+}
+function resBody(st){
+  const m = marks(st), colName = COLS.find(x => x[0] === S.settings.col)[1];
+  const opts = fk() === 'f34' ? LV.map(l => `<option value="${l}">усім ${l}</option>`).join('') : '<option value="V">усім V</option>';
+  return F[fk()].results.map((r,i) => {
+    if(typeof r !== 'string') return r.g
+      ? `<tr class="g"><td>${esc(r.g)}</td><td colspan="3"><select data-g="${i}" aria-label="заповнити галузь"><option value="">${esc(colName)}: заповнити…</option>${opts}<option value="x">очистити</option></select></td></tr>`
+      : `<tr class="s"><td colspan="4">${esc(r.s)}</td></tr>`;
+    const v = m.res[i] || {};
+    return `<tr><td>${esc(r)}</td>${COLS.map(([c]) => cellHTML(i, c, v[c])).join('')}</tr>`;
+  }).join('');
+}
+function renderEditor(){
+  const st = S.students.find(s => s.id === cur);
+  if(!st){ $('#ed').innerHTML = '<div class="empty">Додайте учнів угорі, щоб почати заповнювати свідоцтва.</div>'; $('#paper').innerHTML = ''; return; }
+  const m = marks(st);
+  $('#ed').innerHTML = `
+  <div class="ehead"><input id="stName" value="${esc(st.name)}" aria-label="Прізвище та ім'я"><button id="prevSt" aria-label="Попередній учень">←</button><button id="nextSt" aria-label="Наступний учень">→</button><button id="delSt">Видалити</button></div>
+  <h3>Характеристика навчальної діяльності</h3>
+  <div class="acts">${F[fk()].activity.map((a,i) => `<label class="chk"><input type="checkbox" data-a="${i}"${m.act[i] ? ' checked' : ''}><span>${esc(a)}</span></label>`).join('')}</div>
+  <h3>Характеристика результатів навчання</h3>
+  <p class="note">${fk() === 'f34' ? 'Оберіть рівень П, С, Д або В.' : 'Позначка — результат сформовано; без позначки — формується.'} Виділена колонка — та, яку ви зараз заповнюєте. У рядку галузі можна заповнити її всю одразу.</p>
+  <div style="overflow-x:auto"><table class="res"><thead><tr><th>Результат навчання</th>${COLS.map(([,n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody id="resB">${resBody(st)}</tbody></table></div>
+  <div class="tools"><button id="cp12">Річна = ІІ семестр</button><button id="cp01">ІІ семестр = І семестр</button></div>
+  <h3>Рішення педагогічної ради</h3>
+  <textarea data-f="decision" placeholder="Можна залишити порожнім і вписати від руки">${esc(st.decision || '')}</textarea>
+  <h3>Рекомендації вчителя</h3>
+  <div class="phr"><select id="phrase" aria-label="Готова фраза"><option value="">Додати готову фразу…</option>${PHR.map(([g, a]) => `<optgroup label="${g}">${a.map(p => `<option>${esc(p)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+  <textarea data-f="rec" style="min-height:130px">${esc(st.rec || '')}</textarea>
+  <h3>Побажання батьків</h3>
+  <textarea data-f="wish" placeholder="Зазвичай залишають порожнім — батьки впишуть самі">${esc(st.wish || '')}</textarea>`;
+  renderPreview();
+}
+let pvT;
+function renderPreview(){ clearTimeout(pvT); pvT = setTimeout(() => { const st = S.students.find(s => s.id === cur); $('#paper').innerHTML = st ? cert(st) : ''; }, 150); }
+function renderAll(){ renderSettings(); if(!S.students.some(s => s.id === cur)) cur = S.students[0]?.id || null; renderChips(); renderEditor(); }
+
+/* ---------- events ---------- */
+for(const k of ['school','cls','year','teacher']) $('#'+k).addEventListener('input', e => { S.settings[k] = e.target.value; if(k === 'school') S.settings.schoolSet = true; saveSettings(); renderPreview(); });
+for(const k of ['form','col']) $('#'+k).addEventListener('change', e => { S.settings[k] = e.target.value; saveSettings(); renderChips(); renderEditor(); });
+
+$('#addBtn').addEventListener('click', () => {
+  const names = $('#newNames').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if(!names.length) return;
+  let o = Date.now();
+  names.forEach(n => { const st = {id: 's' + (o++).toString(36) + Math.random().toString(36).slice(2,6), order: o, name: n, m: {}, decision: '', rec: '', wish: ''}; S.students.push(st); saveStudent(st); });
+  $('#newNames').value = '';
+  cur = cur || S.students[0].id;
+  renderChips(); renderEditor();
+});
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; cur = b.dataset.id; renderChips(); renderEditor(); window.scrollTo({top: $('.main-grid').offsetTop - 8}); });
+
+const curSt = () => S.students.find(s => s.id === cur);
+$('#ed').addEventListener('change', e => {
+  const st = curSt(); if(!st) return; const m = marks(st), t = e.target;
+  if(t.dataset.a !== undefined){ m.act[t.dataset.a] = t.checked; }
+  else if(t.dataset.r !== undefined){ const r = m.res[t.dataset.r] = m.res[t.dataset.r] || {}; r[t.dataset.c] = fk() === 'f34' ? t.value : t.checked; }
+  else if(t.dataset.g !== undefined){
+    const val = t.value, c = S.settings.col, res = F[fk()].results; if(!val) return;
+    for(let i = +t.dataset.g + 1; i < res.length && !(res[i] && res[i].g); i++){
+      if(typeof res[i] !== 'string') continue;
+      const r = m.res[i] = m.res[i] || {};
+      r[c] = val === 'x' ? (fk() === 'f34' ? '' : false) : (fk() === 'f34' ? val : true);
+    }
+    $('#resB').innerHTML = resBody(st);
+  }
+  else if(t.id === 'phrase'){
+    if(!t.value) return;
+    const ta = $('#ed textarea[data-f=rec]'), p = t.value.replaceAll("[Ім'я]", firstName(st) || "[Ім'я]");
+    st.rec = (st.rec && st.rec.trim() ? st.rec.trim() + ' ' : '') + p; ta.value = st.rec; t.value = '';
+  }
+  else return;
+  saveStudent(st); renderChips(); renderPreview();
+});
+$('#ed').addEventListener('input', e => {
+  const st = curSt(); if(!st) return; const t = e.target;
+  if(t.dataset.f){ st[t.dataset.f] = t.value; }
+  else if(t.id === 'stName'){ st.name = t.value; renderChips(); }
+  else return;
+  saveStudent(st); renderPreview();
+});
+$('#ed').addEventListener('click', e => {
+  const st = curSt(); if(!st) return; const id = e.target.id, i = S.students.indexOf(st);
+  if(id === 'prevSt' || id === 'nextSt'){ const n = S.students[i + (id === 'nextSt' ? 1 : -1)]; if(n){ cur = n.id; renderChips(); renderEditor(); } return; }
+  if(id === 'cp12' || id === 'cp01'){
+    const [a, b] = id === 'cp12' ? ['s2','y'] : ['s1','s2'], m = marks(st);
+    Object.values(m.res).forEach(r => { r[b] = r[a]; });
+    $('#resB').innerHTML = resBody(st); saveStudent(st); renderChips(); renderPreview(); return;
+  }
+  if(id === 'delSt'){
+    if(e.target.dataset.sure !== '1'){ e.target.dataset.sure = '1'; e.target.textContent = 'Точно видалити?'; return; }
+    S.students.splice(i, 1); lsSave(); if(db && base) db.doc(base + '/' + st.id).delete().catch(() => {});
+    cur = (S.students[i] || S.students[i-1] || {}).id || null; renderChips(); renderEditor();
+  }
+});
+
+/* ---------- downloads ---------- */
+async function save(filename, data){
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([data], {type: filename.endsWith('.json') ? 'application/json' : 'text/html'}));
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000); status('Файл збережено: ' + filename);
+}
+const fname = s => s.replace(/[^\p{L}\p{N} ._-]/gu, '').trim();
+$('#dlAll').addEventListener('click', () => { if(!S.students.length) return status('Спершу додайте учнів'); save(fname('Свідоцтва ' + (S.settings.cls || 'клас') + ' A5') + '.html', printDoc(S.students)); });
+function printList(list){
+  if(!list.length) return status('Спершу додайте учнів');
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+  document.body.appendChild(f);
+  f.onload = () => { setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 300); };
+  f.srcdoc = printDoc(list);
+}
+$('#prAll').addEventListener('click', () => printList(S.students));
+$('#prOne').addEventListener('click', () => { const st = curSt(); printList(st ? [st] : []); });
+$('#backup').addEventListener('click', () => save(fname('Свідоцтва резервна копія ' + (S.settings.cls || '')) + '.json', JSON.stringify(S)));
+$('#restore').addEventListener('change', async e => {
+  const file = e.target.files[0]; if(!file) return;
+  try{
+    const v = JSON.parse(await file.text());
+    if(!v.settings || !Array.isArray(v.students)) throw 0;
+    S = v; saveSettings(); S.students.forEach(saveStudent); cur = null; renderAll(); status('Дані відновлено з копії');
+  }catch(err){ status('Цей файл не схожий на резервну копію свідоцтв'); }
+  e.target.value = '';
+});
+
+/* ---------- start ---------- */
+lsLoad(); renderAll(); status('Дані зберігаються в цьому браузері — час від часу робіть резервну копію');
+if(window.claude) (async () => {
+  try{
+    const d = await claude.use('db'), u = await claude.use('user');
+    if(!d || !u) return;
+    const id = await u.id(); if(!id) return;
+    const path = 'data/users/' + id;
+    const tm = setTimeout(() => status('Обліковий запис не відповідає — працюємо з даними браузера'), 10000);
+    const snap = await d.collection(path).get();
+    clearTimeout(tm);
+    let set = null; const st = [];
+    snap.docs.forEach(x => { const v = x.data(); if(v && v.kind === 'settings') set = v.v; else if(v && v.kind === 'student' && v.v) st.push(v.v); });
+    db = d; base = path;
+    if(set || st.length){
+      S = {settings: Object.assign({}, S.settings, set || {}), students: st.sort((a,b) => (a.order||0) - (b.order||0))};
+      lsSave(); renderAll();
+    } else if(S.students.length && !(snap.metadata && snap.metadata.fromCache)){
+      saveSettings(); S.students.forEach(saveStudent);
+    }
+    status('Дані зберігаються у вашому обліковому записі — їх бачите лише ви');
+  }catch(err){ status('Дані зберігаються в цьому браузері — робіть резервну копію'); }
+})();
+}
+</script>
+</body>
+</html>
