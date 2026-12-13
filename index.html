@@ -32,7 +32,8 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
 .top p{margin:6px 0 0;opacity:.85;max-width:70ch}
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
 .set label{color:#dfe4ff}
-.set input,.set select{border-color:transparent}
+.set input,.set select{border-color:transparent;background:#fff;color:#16182b}
+.set input::placeholder{color:#8a8fa8}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .top button{border-color:#fff;color:#fff}
 .top button.main{background:#fff;color:var(--pri)}
@@ -62,7 +63,8 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
 <style>
 .add{background:var(--pri2);padding:16px 0}
 .add .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
-.add textarea{min-height:46px;height:46px}
+.add textarea{min-height:90px;height:90px}
+.add textarea::placeholder{color:var(--mut);opacity:.7}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;display:inline-flex;gap:8px;align-items:center}
 .chip b{font-size:12px;color:var(--mut);font-weight:600}
@@ -72,7 +74,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
 </style>
 <section class="add"><div class="wrap">
   <div class="row">
-    <label>Додати учнів: прізвище та ім'я, кожне з нового рядка (можна вставити весь список одразу)<textarea id="newNames" placeholder="Іваненко Марія&#10;Петренко Остап"></textarea></label>
+    <label>Додати учнів: прізвище та ім'я, кожне з нового рядка (можна вставити весь список одразу)<textarea id="newNames" placeholder="Наприклад:&#10;Іваненко Марія&#10;Петренко Остап"></textarea></label>
     <button class="main" id="addBtn">Додати</button>
   </div>
   <div class="chips" id="chips"></div>
@@ -251,7 +253,7 @@ function resBody(st){
 }
 function renderEditor(){
   const st = S.students.find(s => s.id === cur);
-  if(!st){ $('#ed').innerHTML = '<div class="empty">Додайте учнів угорі, щоб почати заповнювати свідоцтва.</div>'; $('#paper').innerHTML = ''; return; }
+  if(!st){ $('#ed').innerHTML = '<div class="empty">Додайте учнів угорі, щоб почати заповнювати свідоцтва.</div>'; renderPreview(); return; }
   const m = marks(st);
   $('#ed').innerHTML = `
   <div class="ehead"><input id="stName" value="${esc(st.name)}" aria-label="Прізвище та ім'я"><button id="prevSt" aria-label="Попередній учень">←</button><button id="nextSt" aria-label="Наступний учень">→</button><button id="delSt">Видалити</button></div>
@@ -271,7 +273,7 @@ function renderEditor(){
   renderPreview();
 }
 let pvT;
-function renderPreview(){ clearTimeout(pvT); pvT = setTimeout(() => { const st = S.students.find(s => s.id === cur); $('#paper').innerHTML = st ? cert(st) : ''; }, 150); }
+function renderPreview(){ clearTimeout(pvT); pvT = setTimeout(() => { const st = S.students.find(s => s.id === cur) || {name: '', m: {}}; $('#paper').innerHTML = cert(st); }, 150); }
 function renderAll(){ renderSettings(); if(!S.students.some(s => s.id === cur)) cur = S.students[0]?.id || null; renderChips(); renderEditor(); }
 
 /* ---------- events ---------- */
